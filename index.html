@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sennar Taxi — Reliable Transportation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111318;
+    --surface: #1a1d24;
+    --border: #2a2d38;
+    --gold: #f5c518;
+    --gold-dim: #c9a014;
+    --amber: #ff9f1c;
+    --white: #f0ede6;
+    --muted: #8a8fa0;
+    --green: #22c55e;
+    --whatsapp: #25d366;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: .6rem;
+  }
+
+  .nav-logo .cab-icon {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .nav-logo span {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: .03em;
+    color: var(--white);
+  }
+
+  .nav-logo span em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+
+  nav ul a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: .45rem 1.1rem;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    transition: background .2s !important;
+  }
+
+  .nav-cta:hover { background: var(--amber) !important; color: var(--black) !important; }
+
+  /* ─── HERO ────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 80px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  /* Diagonal split background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 20% 50%, rgba(245,197,24,.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(255,159,28,.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Animated grid lines */
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,197,24,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,24,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes gridShift {
+    from { background-position: 0 0; }
+    to   { background-position: 60px 60px; }
+  }
+
+  /* Left column */
+  .hero-left {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 4rem 5vw;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(245,197,24,.12);
+    border: 1px solid rgba(245,197,24,.3);
+    color: var(--gold);
+    font-size: .78rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: .35rem .85rem;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .7s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.5; transform:scale(1.5); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6.5rem);
+    line-height: .95;
+    letter-spacing: .02em;
+    color: var(--white);
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  h1 .accent {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 460px;
+    font-weight: 300;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-sub strong { color: var(--white); font-weight: 600; }
+
+  /* Action buttons */
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: .75rem;
+    margin-top: 2rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .75rem 1.5rem;
+    border-radius: 8px;
+    font-size: .95rem; font-weight: 700;
+    text-decoration: none;
+    cursor: pointer; border: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    letter-spacing: .02em;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    box-shadow: 0 4px 20px rgba(245,197,24,.3);
+  }
+
+  .btn-primary:hover { background: var(--amber); box-shadow: 0 6px 28px rgba(245,197,24,.45); }
+
+  .btn-whatsapp {
+    background: var(--whatsapp);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(37,211,102,.25);
+  }
+
+  .btn-whatsapp:hover { background: #1db954; box-shadow: 0 6px 28px rgba(37,211,102,.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Trust strip */
+  .trust-strip {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp .7s .4s ease both;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .82rem; color: var(--muted);
+    font-weight: 600;
+  }
+
+  .trust-item .t-icon {
+    width: 30px; height: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .95rem;
+  }
+
+  /* Stars */
+  .stars { color: var(--gold); letter-spacing: -.05em; font-size: .85rem; }
+
+  /* ─── HERO RIGHT ──────────────────────────────── */
+  .hero-right {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 5rem 3rem 4rem;
+    z-index: 2;
+    gap: 1.2rem;
+  }
+
+  /* Station image card */
+  .station-card {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+    animation: fadeUp .7s .15s ease both;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+
+  .station-img {
+    width: 100%; height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* SVG taxi station illustration placeholder */
+  .station-illustration {
+    width: 100%; height: 240px;
+    background: linear-gradient(135deg, #1a1d24 0%, #111318 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .road-scene {
+    width: 100%; height: 100%;
+    position: relative;
+  }
+
+  .station-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: .9rem 1rem;
+    background: linear-gradient(transparent, rgba(10,10,10,.9));
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .station-overlay .label {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700; font-size: .9rem;
+    color: var(--white);
+  }
+
+  .station-overlay .label span { color: var(--gold); }
+
+  .live-badge {
+    display: flex; align-items: center; gap: .4rem;
+    background: rgba(34,197,94,.15);
+    border: 1px solid rgba(34,197,94,.3);
+    padding: .3rem .65rem;
+    border-radius: 100px;
+    font-size: .72rem; font-weight: 700;
+    color: var(--green);
+  }
+
+  /* Info cards row */
+  .info-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+    width: 100%; max-width: 440px;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .info-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .info-card .ic-icon { font-size: 1.3rem; margin-bottom: .4rem; }
+
+  .info-card .ic-label {
+    font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--muted); font-weight: 700;
+  }
+
+  .info-card .ic-value {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700; font-size: .95rem;
+    color: var(--white); margin-top: .15rem;
+  }
+
+  .info-card .ic-value.gold { color: var(--gold); }
+
+  /* Rating card special */
+  .rating-card {
+    background: linear-gradient(135deg, rgba(245,197,24,.15), rgba(245,197,24,.05));
+    border-color: rgba(245,197,24,.3);
+  }
+
+  /* Map embed card */
+  .map-card {
+    width: 100%; max-width: 440px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    animation: fadeUp .7s .45s ease both;
+  }
+
+  .map-card iframe {
+    width: 100%; height: 140px;
+    border: none; display: block;
+    filter: invert(.85) hue-rotate(180deg) saturate(.8);
+  }
+
+  .map-card-footer {
+    background: var(--surface);
+    padding: .7rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .map-card-footer span {
+    font-size: .8rem; color: var(--muted); font-weight: 600;
+  }
+
+  .map-card-footer a {
+    font-size: .78rem; color: var(--gold); font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* ─── MARQUEE STRIP ───────────────────────────── */
+  .marquee-strip {
+    overflow: hidden;
+    background: var(--gold);
+    padding: .6rem 0;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .marquee-inner {
+    display: inline-flex; gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: .6rem;
+    color: var(--black);
+    font-weight: 700; font-size: .83rem;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: 0 2.5rem;
+  }
+
+  .marquee-sep { color: rgba(0,0,0,.25); }
+
+  /* ─── ROUTES SECTION ──────────────────────────── */
+  .section {
+    padding: 5rem 5vw;
+  }
+
+  .section-header {
+    text-align: center; margin-bottom: 3rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: .75rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    letter-spacing: .03em;
+    line-height: 1;
+  }
+
+  .section-sub {
+    color: var(--muted); font-size: .95rem;
+    margin-top: .7rem; max-width: 500px; margin-inline: auto;
+    line-height: 1.7;
+  }
+
+  /* Route cards */
+  .routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .route-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+
+  .route-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--amber));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+
+  .route-card:hover { border-color: rgba(245,197,24,.4); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .route-card:hover::before { transform: scaleX(1); }
+
+  .route-cities {
+    display: flex; align-items: center; gap: .8rem;
+    margin-bottom: 1rem;
+  }
+
+  .city-name {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900; font-size: 1.1rem;
+  }
+
+  .route-arrow { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; }
+
+  .route-meta {
+    display: flex; gap: 1.2rem;
+  }
+
+  .route-meta span {
+    font-size: .78rem; color: var(--muted); font-weight: 600;
+    display: flex; align-items: center; gap: .3rem;
+  }
+
+  .route-price {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900; font-size: 1rem; color: var(--gold);
+  }
+
+  /* ─── WHY US ──────────────────────────────────── */
+  .why-section {
+    padding: 5rem 5vw;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(245,197,24,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .feature-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.02);
+    transition: transform .2s, border-color .2s;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(245,197,24,.3); }
+
+  .feat-icon {
+    width: 56px; height: 56px;
+    background: rgba(245,197,24,.12);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1rem;
+  }
+
+  .feat-title {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    margin-bottom: .4rem;
+  }
+
+  .feat-desc {
+    font-size: .83rem; color: var(--muted); line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ────────────────────────────── */
+  .testimonials {
+    padding: 5rem 5vw;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+
+  .testi-stars { color: var(--gold); margin-bottom: .7rem; font-size: .9rem; }
+
+  .testi-text {
+    font-size: .9rem; line-height: 1.7; color: var(--muted);
+    font-style: italic; margin-bottom: 1rem;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: .7rem;
+  }
+
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: .85rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .testi-name { font-weight: 700; font-size: .85rem; }
+  .testi-loc  { font-size: .75rem; color: var(--muted); }
+
+  /* ─── CTA BANNER ─────────────────────────────── */
+  .cta-banner {
+    margin: 0 5vw 5rem;
+    background: linear-gradient(135deg, rgba(245,197,24,.15) 0%, rgba(255,159,28,.08) 100%);
+    border: 1px solid rgba(245,197,24,.25);
+    border-radius: 20px;
+    padding: 3.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '🚕';
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    font-size: 7rem; opacity: .06;
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: .03em;
+    line-height: 1.05;
+  }
+
+  .cta-sub { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+
+  .cta-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─────────────────────────────────── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw 1.5rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem; margin-bottom: 2rem;
+  }
+
+  .footer-brand p {
+    color: var(--muted); font-size: .85rem; line-height: 1.7;
+    margin-top: .8rem; max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700; font-size: .85rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: .5rem;
+  }
+
+  .footer-col ul li a {
+    color: var(--muted); text-decoration: none;
+    font-size: .85rem; transition: color .2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .78rem; color: var(--muted);
+    flex-wrap: wrap; gap: .5rem;
+  }
+
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* Sticky call button on mobile */
+  .sticky-call {
+    display: none;
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    z-index: 200;
+    background: var(--gold);
+    color: var(--black);
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(245,197,24,.4);
+    text-decoration: none;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; text-align: center; }
+    .hero-badge { margin-inline: auto; }
+    .hero-sub { margin-inline: auto; }
+    .hero-actions { justify-content: center; }
+    .trust-strip { justify-content: center; }
+    nav ul { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .sticky-call { display: flex; }
+    .cta-banner { text-align: center; justify-content: center; }
+    .cta-banner::before { display: none; }
+    .cta-actions { justify-content: center; }
+  }
+
+  @media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .section { padding: 3.5rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="cab-icon">🚕</div>
+    <span>Sennar <em>Taxi</em></span>
+  </div>
+  <ul>
+    <li><a href="#routes">Routes</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+249000000000" class="nav-cta">📞 Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+
+  <!-- Left -->
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available Now — Sennar City
+    </div>
+
+    <h1>
+      Reliable Taxi<br>
+      <span class="accent">Transportation</span><br>
+      in Sennar
+    </h1>
+
+    <p class="hero-sub">
+      <strong>Fast, Safe &amp; Available Daily.</strong> Your trusted transport partner between Sennar, Sinja, Damazin and beyond. Licensed drivers, fixed fares, zero surprises.
+    </p>
+
+    <div class="hero-actions">
+      <a href="tel:+249000000000" class="btn btn-primary">
+        📞 Call Now
+      </a>
+      <a href="https://wa.me/249000000000" target="_blank" class="btn btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.857L0 24l6.335-1.506A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.817 9.817 0 0 1-5.012-1.376l-.36-.213-3.753.893.937-3.648-.234-.374A9.77 9.77 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#routes" class="btn btn-outline">
+        🗺 View Routes
+      </a>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item">
+        <div class="t-icon">⭐</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem;">4.9 Google Rating</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="t-icon">🕐</div>
+        <div>
+          <div style="font-size:.82rem;color:var(--white);font-weight:700;">5:00 AM – 11:00 PM</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem;">Daily Operations</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="t-icon">📍</div>
+        <div>
+          <div style="font-size:.82rem;color:var(--white);font-weight:700;">Sennar Station</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem;">Central Pickup Point</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right -->
+  <div class="hero-right">
+
+    <!-- Station Visual Card -->
+    <div class="station-card">
+      <div class="station-illustration">
+        <svg viewBox="0 0 440 240" width="440" height="240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sky gradient -->
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d1420"/>
+              <stop offset="100%" stop-color="#1a2035"/>
+            </linearGradient>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#222530"/>
+              <stop offset="100%" stop-color="#1a1d24"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f5c518" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#f5c518" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="440" height="240" fill="url(#sky)"/>
+
+          <!-- Stars -->
+          <circle cx="50" cy="30" r="1.2" fill="white" opacity=".6"/>
+          <circle cx="120" cy="20" r="1" fill="white" opacity=".5"/>
+          <circle cx="200" cy="15" r="1.4" fill="white" opacity=".7"/>
+          <circle cx="300" cy="25" r="1" fill="white" opacity=".4"/>
+          <circle cx="380" cy="18" r="1.2" fill="white" opacity=".6"/>
+          <circle cx="420" cy="40" r=".8" fill="white" opacity=".5"/>
+          <circle cx="70" cy="50" r=".9" fill="white" opacity=".4"/>
+          <circle cx="160" cy="45" r="1.1" fill="white" opacity=".6"/>
+
+          <!-- Buildings silhouettes -->
+          <rect x="0" y="100" width="60" height="80" fill="#151820"/>
+          <rect x="5" y="80" width="40" height="100" fill="#151820"/>
+          <rect x="10" y="110" width="8" height="6" fill="#f5c518" opacity=".4"/>
+          <rect x="25" y="95" width="8" height="6" fill="#f5c518" opacity=".3"/>
+
+          <rect x="370" y="90" width="70" height="90" fill="#151820"/>
+          <rect x="380" y="70" width="45" height="110" fill="#151820"/>
+          <rect x="385" y="100" width="8" height="6" fill="#f5c518" opacity=".4"/>
+          <rect x="400" y="85" width="8" height="6" fill="#f5c518" opacity=".3"/>
+
+          <!-- Station building -->
+          <rect x="120" y="70" width="200" height="110" rx="4" fill="#1e2230"/>
+          <rect x="115" y="65" width="210" height="15" rx="3" fill="#252a38"/>
+          <!-- Sign -->
+          <rect x="150" y="72" width="140" height="24" rx="4" fill="#f5c518" opacity=".9"/>
+          <text x="220" y="88" font-family="Cairo,sans-serif" font-weight="900" font-size="11" fill="#0a0a0a" text-anchor="middle">محطة سيارات السنار</text>
+          <!-- Windows -->
+          <rect x="135" y="100" width="30" height="25" rx="3" fill="#2a3045"/>
+          <rect x="178" y="100" width="30" height="25" rx="3" fill="#2a3045"/>
+          <rect x="221" y="100" width="30" height="25" rx="3" fill="#2a3045"/>
+          <rect x="264" y="100" width="30" height="25" rx="3" fill="#2a3045"/>
+          <rect x="307" y="100" width="18" height="25" rx="3" fill="#2a3045"/>
+          <!-- Door -->
+          <rect x="190" y="130" width="50" height="50" rx="3" fill="#151820"/>
+          <circle cx="234" cy="155" r="3" fill="#f5c518" opacity=".6"/>
+
+          <!-- Road -->
+          <rect x="0" y="170" width="440" height="70" fill="url(#road)"/>
+          <!-- Road lines -->
+          <line x1="0" y1="190" x2="440" y2="190" stroke="#2a2d38" stroke-width="1"/>
+          <rect x="60" y="195" width="40" height="4" rx="2" fill="#f5c518" opacity=".3"/>
+          <rect x="150" y="195" width="40" height="4" rx="2" fill="#f5c518" opacity=".3"/>
+          <rect x="240" y="195" width="40" height="4" rx="2" fill="#f5c518" opacity=".3"/>
+          <rect x="330" y="195" width="40" height="4" rx="2" fill="#f5c518" opacity=".3"/>
+
+          <!-- Taxi 1 (yellow) -->
+          <g transform="translate(80, 152)">
+            <rect x="8" y="14" width="64" height="30" rx="5" fill="#f5c518"/>
+            <rect x="14" y="6" width="46" height="22" rx="4" fill="#f0c018"/>
+            <rect x="17" y="9" width="14" height="14" rx="2" fill="#1a2a4a" opacity=".8"/>
+            <rect x="49" y="9" width="14" height="14" rx="2" fill="#1a2a4a" opacity=".8"/>
+            <circle cx="18" cy="44" r="8" fill="#1a1d24"/>
+            <circle cx="18" cy="44" r="5" fill="#2a2d38"/>
+            <circle cx="62" cy="44" r="8" fill="#1a1d24"/>
+            <circle cx="62" cy="44" r="5" fill="#2a2d38"/>
+            <!-- Taxi sign on roof -->
+            <rect x="28" y="2" width="24" height="8" rx="2" fill="#f5c518"/>
+            <text x="40" y="9" font-size="5" fill="#0a0a0a" text-anchor="middle" font-weight="900">TAXI</text>
+            <!-- Headlights -->
+            <ellipse cx="8" cy="22" rx="4" ry="3" fill="#fffde0" opacity=".8"/>
+            <ellipse cx="8" cy="22" rx="2" ry="1.5" fill="white"/>
+          </g>
+
+          <!-- Taxi 2 (white) -->
+          <g transform="translate(260, 155)">
+            <rect x="8" y="12" width="64" height="28" rx="5" fill="#e8e4dc"/>
+            <rect x="14" y="5" width="46" height="20" rx="4" fill="#d4d0c8"/>
+            <rect x="17" y="8" width="14" height="12" rx="2" fill="#1a2a4a" opacity=".6"/>
+            <rect x="49" y="8" width="14" height="12" rx="2" fill="#1a2a4a" opacity=".6"/>
+            <circle cx="18" cy="40" r="7" fill="#1a1d24"/>
+            <circle cx="18" cy="40" r="4" fill="#2a2d38"/>
+            <circle cx="62" cy="40" r="7" fill="#1a1d24"/>
+            <circle cx="62" cy="40" r="4" fill="#2a2d38"/>
+            <rect x="28" y="1" width="24" height="7" rx="2" fill="#f5c518"/>
+            <text x="40" y="7" font-size="5" fill="#0a0a0a" text-anchor="middle" font-weight="900">TAXI</text>
+          </g>
+
+          <!-- Glow under station sign -->
+          <ellipse cx="220" cy="80" rx="80" ry="15" fill="url(#glow)"/>
+
+          <!-- Street lamp -->
+          <line x1="100" y1="170" x2="100" y2="80" stroke="#252a38" stroke-width="3"/>
+          <path d="M100 80 Q100 60 120 60" stroke="#252a38" stroke-width="3" fill="none"/>
+          <circle cx="120" cy="60" r="6" fill="#f5c518" opacity=".8"/>
+          <ellipse cx="120" cy="67" rx="10" ry="4" fill="#f5c518" opacity=".15"/>
+
+          <line x1="340" y1="170" x2="340" y2="80" stroke="#252a38" stroke-width="3"/>
+          <path d="M340 80 Q340 60 320 60" stroke="#252a38" stroke-width="3" fill="none"/>
+          <circle cx="320" cy="60" r="6" fill="#f5c518" opacity=".8"/>
+          <ellipse cx="320" cy="67" rx="10" ry="4" fill="#f5c518" opacity=".15"/>
+        </svg>
+      </div>
+      <div class="station-overlay">
+        <div class="label">Sennar <span>Central Station</span> — Sudan</div>
+        <div class="live-badge"><span style="width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 1.8s infinite"></span> Live</div>
+      </div>
+    </div>
+
+    <!-- Info cards -->
+    <div class="info-cards">
+      <div class="info-card rating-card">
+        <div class="ic-icon">⭐</div>
+        <div class="ic-label">Google Rating</div>
+        <div class="ic-value gold">4.9 / 5.0</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem;">Based on 120+ reviews</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🕐</div>
+        <div class="ic-label">Hours Today</div>
+        <div class="ic-value">5:00 AM – 11 PM</div>
+        <div style="font-size:.72rem;color:var(--green);margin-top:.2rem;font-weight:700;">● Open Now</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🚗</div>
+        <div class="ic-label">Fleet Size</div>
+        <div class="ic-value">30+ Vehicles</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem;">Licensed &amp; insured</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🗺</div>
+        <div class="ic-label">Coverage</div>
+        <div class="ic-value">15+ Routes</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem;">Sennar State &amp; beyond</div>
+      </div>
+    </div>
+
+    <!-- Map card -->
+    <div class="map-card">
+      <iframe
+        src="https://www.openstreetmap.org/export/embed.html?bbox=33.5%2C13.5%2C33.7%2C13.7&layer=mapnik&marker=13.56%2C33.618"
+        title="Sennar Station Map"
+        allowfullscreen>
+      </iframe>
+      <div class="map-card-footer">
+        <span>📍 Sennar City Centre, Sudan</span>
+        <a href="https://www.openstreetmap.org/?mlat=13.56&mlon=33.618#map=14/13.56/33.618" target="_blank">Open in Maps →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">🚕 Sennar → Khartoum <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Damazin <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Sinja <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Kassala <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Gedarif <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">⭐ Rated 4.9 on Google <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">📞 Book Your Ride Today <span class="marquee-sep">|</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">🚕 Sennar → Khartoum <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Damazin <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Sinja <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Kassala <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">🚕 Sennar → Gedarif <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">⭐ Rated 4.9 on Google <span class="marquee-sep">|</span></span>
+    <span class="marquee-item">📞 Book Your Ride Today <span class="marquee-sep">|</span></span>
+  </div>
+</div>
+
+<!-- ROUTES -->
+<section class="section" id="routes">
+  <div class="section-header">
+    <div class="section-tag">Our Routes</div>
+    <h2 class="section-title">Where We Take You</h2>
+    <p class="section-sub">Direct, shared and private taxi services across Sennar State and major Sudanese cities.</p>
+  </div>
+
+  <div class="routes-grid">
+    <div class="route-card">
+      <div class="route-price">250 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Khartoum</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~3.5 hrs</span>
+        <span>📏 350 km</span>
+        <span>🚗 Daily</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-price">120 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Sinja</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~1 hr</span>
+        <span>📏 85 km</span>
+        <span>🚗 Hourly</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-price">180 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Damazin</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~2 hrs</span>
+        <span>📏 190 km</span>
+        <span>🚗 Daily</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-price">220 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Gedarif</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~3 hrs</span>
+        <span>📏 280 km</span>
+        <span>🚗 Daily</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-price">300 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Kassala</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~4.5 hrs</span>
+        <span>📏 450 km</span>
+        <span>🚗 Daily</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-price">80 SDG</div>
+      <div class="route-cities">
+        <span class="city-name">Sennar</span>
+        <span class="route-arrow">→</span>
+        <span class="city-name">Wad Medani</span>
+      </div>
+      <div class="route-meta">
+        <span>⏱ ~1.5 hrs</span>
+        <span>📏 130 km</span>
+        <span>🚗 Frequent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-header">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Trusted by Thousands</h2>
+    <p class="section-sub">More than a taxi service — a reliable travel partner you can count on every day.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon">🛡️</div>
+      <div class="feat-title">Licensed & Safe</div>
+      <p class="feat-desc">All drivers are officially licensed, background-checked, and trained for safe highway travel.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Fast Departures</div>
+      <p class="feat-desc">No long waits. Vehicles depart as soon as they're full — or book a private taxi for immediate departure.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">💰</div>
+      <div class="feat-title">Fixed Fares</div>
+      <p class="feat-desc">Clear, transparent pricing. No surge pricing, no hidden fees. What you see is what you pay.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">📞</div>
+      <div class="feat-title">Easy Booking</div>
+      <p class="feat-desc">Book by phone or WhatsApp in seconds. Our team speaks Arabic and is always ready to help.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🗓️</div>
+      <div class="feat-title">7 Days a Week</div>
+      <p class="feat-desc">We operate every single day including weekends and public holidays. Travel on your schedule.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🧳</div>
+      <div class="feat-title">Luggage Friendly</div>
+      <p class="feat-desc">Generous luggage allowance for all passengers. Extra bags accepted at a small additional charge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Passenger Reviews</div>
+    <h2 class="section-title">What Riders Say</h2>
+    <p class="section-sub">Real feedback from real passengers who travel with us regularly.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I travel to Khartoum every week for work. Sennar Taxi is the only service I trust. Always on time, always safe."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">أ</div>
+        <div>
+          <div class="testi-name">Ahmed Hassan</div>
+          <div class="testi-loc">Sennar → Khartoum, weekly</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Booked via WhatsApp, car arrived in 10 minutes. The driver was professional and the vehicle was very clean. Highly recommended."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">م</div>
+        <div>
+          <div class="testi-name">Maryam Salih</div>
+          <div class="testi-loc">Sennar → Sinja</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">"Fair prices and honest drivers. I've used them for trips to Gedarif and Damazin multiple times. Reliable service every time."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">إ</div>
+        <div>
+          <div class="testi-name">Ibrahim Osman</div>
+          <div class="testi-loc">Sennar → Damazin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="contact">
+  <div>
+    <h2 class="cta-title">Ready to Travel?<br>Book Your Ride Now.</h2>
+    <p class="cta-sub">Available 5:00 AM to 11:00 PM — 7 days a week — from Sennar Central Station.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:+249000000000" class="btn btn-primary" style="font-size:1rem;padding:.85rem 1.8rem;">
+      📞 Call +249 000 000 000
+    </a>
+    <a href="https://wa.me/249000000000" target="_blank" class="btn btn-whatsapp" style="font-size:1rem;padding:.85rem 1.8rem;">
+      💬 WhatsApp Us
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="cab-icon">🚕</div>
+        <span>Sennar <em>Taxi</em></span>
+      </div>
+      <p>Your most reliable transportation partner in Sennar State, Sudan. Safe, fast, and affordable rides across the region — every day.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Routes</h4>
+      <ul>
+        <li><a href="#">Sennar → Khartoum</a></li>
+        <li><a href="#">Sennar → Sinja</a></li>
+        <li><a href="#">Sennar → Damazin</a></li>
+        <li><a href="#">Sennar → Gedarif</a></li>
+        <li><a href="#">Sennar → Kassala</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Shared Taxi</a></li>
+        <li><a href="#">Private Hire</a></li>
+        <li><a href="#">Airport Transfer</a></li>
+        <li><a href="#">Group Booking</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+249000000000">📞 +249 000 000 000</a></li>
+        <li><a href="https://wa.me/249000000000">💬 WhatsApp</a></li>
+        <li><a href="#">📍 Central Station, Sennar</a></li>
+        <li><a href="#">🕐 5:00 AM – 11:00 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sennar Taxi. All rights reserved.</span>
+    <span>Built with ❤️ for Sennar State travelers</span>
+  </div>
+</footer>
+
+<!-- Sticky mobile call -->
+<a href="tel:+249000000000" class="sticky-call" aria-label="Call Now">📞</a>
+
+</body>
+</html>
